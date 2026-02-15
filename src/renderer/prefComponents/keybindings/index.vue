@@ -1,28 +1,28 @@
 <template>
   <div class="pref-keybindings">
-    <h4>Key Bindings</h4>
+    <h4>快捷键</h4>
     <section class="keybindings">
       <div class="text">
-        Customize MarkText shortcuts and click on the save button below to apply all changes (requires a restart).
-        All available and default key binding can be found <a class="link" @click="openKeybindingWiki">online</a>.
+        自定义 MarkText 快捷键，点击下方“保存”即可应用所有更改（需要重启）。
+        所有可用及默认快捷键可在<a class="link" @click="openKeybindingWiki">在线文档</a>查看。
       </div>
       <el-table
         :data="keybindingList"
         style="width: 100%"
       >
-        <el-table-column prop="description" label="Description">
+        <el-table-column prop="description" label="功能">
         </el-table-column>
-        <el-table-column prop="accelerator" label="Key Combination" width="220">
+        <el-table-column prop="accelerator" label="按键组合" width="220">
         </el-table-column>
-        <el-table-column fixed="right" label="Options" width="90">
+        <el-table-column fixed="right" label="操作" width="90">
           <template slot-scope="scope">
-            <el-button @click="handleEditClick(scope.$index, scope.row)" type="text" size="small" title="Edit">
+            <el-button @click="handleEditClick(scope.$index, scope.row)" type="text" size="small" title="编辑">
               <i class="el-icon-edit"></i>
             </el-button>
-            <el-button @click="handleResetClick(scope.$index, scope.row)" type="text" size="small" title="Reset">
+            <el-button @click="handleResetClick(scope.$index, scope.row)" type="text" size="small" title="重置">
               <i class="el-icon-refresh-right"></i>
             </el-button>
-            <el-button @click="handleUnbindClick(scope.$index, scope.row)" type="text" size="small" title="Unbind">
+            <el-button @click="handleUnbindClick(scope.$index, scope.row)" type="text" size="small" title="解绑">
               <i class="el-icon-delete"></i>
             </el-button>
           </template>
@@ -31,13 +31,13 @@
     </section>
     <section class="footer">
       <separator></separator>
-      <el-button size="medium" @click="saveKeybindings">Save</el-button>
-      <el-button size="medium" @click="restoreDefaults">Restore default key bindings</el-button>
+      <el-button size="medium" @click="saveKeybindings">保存</el-button>
+      <el-button size="medium" @click="restoreDefaults">恢复默认快捷键</el-button>
     </section>
     <section v-if="showDebugTools" class="keyboard-debug">
       <separator></separator>
-      <div><strong>Debug options:</strong></div>
-      <el-button size="medium" @click="dumpKeyboardInformation">Dump keyboard information</el-button>
+      <div><strong>调试选项：</strong></div>
+      <el-button size="medium" @click="dumpKeyboardInformation">导出键盘信息</el-button>
     </section>
     <key-input-dialog
       :showWithId="selectedShortcutId"
@@ -106,9 +106,9 @@ export default {
           .then(success => {
             if (!success) {
               notice.notify({
-                title: 'Failed to save',
+                title: '保存失败',
                 type: 'error',
-                message: 'An unexpected error occurred while saving.'
+                message: '保存时发生未知错误。'
               })
             }
           })
@@ -120,9 +120,9 @@ export default {
         .then(success => {
           if (!success) {
             notice.notify({
-              title: 'Failed to save',
+              title: '保存失败',
               type: 'error',
-              message: 'An unexpected error occurred while saving.'
+              message: '保存时发生未知错误。'
             })
           }
         })
@@ -156,9 +156,9 @@ export default {
     },
     handleDuplicateShortcut (id, accelerator) {
       notice.notify({
-        title: 'Shortcut already in use',
+        title: '快捷键已被占用',
         type: 'warning',
-        message: `The shortcut "${accelerator}" is already in use. Please unset the shortcut and try again.`
+        message: `快捷键 "${accelerator}" 已被占用，请先解除占用后重试。`
       })
     },
     dumpKeyboardInformation () {

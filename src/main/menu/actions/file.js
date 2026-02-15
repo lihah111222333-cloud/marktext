@@ -20,12 +20,12 @@ import pandoc from '../../utils/pandoc'
 const getExportExtensionFilter = type => {
   if (type === 'pdf') {
     return [{
-      name: 'Portable Document Format',
+      name: '便携式文档格式 (PDF)',
       extensions: ['pdf']
     }]
   } else if (type === 'styledHtml') {
     return [{
-      name: 'Hypertext Markup Language',
+      name: '超文本标记语言 (HTML)',
       extensions: ['html']
     }]
   }
@@ -58,7 +58,7 @@ const handleResponseForExport = async (e, { type, content, pathname, title, page
   const dirname = pathname ? path.dirname(pathname) : getPath('documents')
   let nakedFilename = pathname ? path.basename(pathname, '.md') : title
   if (!nakedFilename) {
-    nakedFilename = 'Untitled'
+    nakedFilename = '未命名'
   }
 
   const defaultPath = path.join(dirname, `${nakedFilename}${extension}`)
@@ -77,16 +77,16 @@ const handleResponseForExport = async (e, { type, content, pathname, title, page
         await writeFile(filePath, data, extension, 'binary')
       } else {
         if (!content) {
-          throw new Error('No HTML content found.')
+          throw new Error('未找到 HTML 内容。')
         }
         await writeFile(filePath, content, extension, 'utf8')
       }
       win.webContents.send('mt::export-success', { type, filePath })
     } catch (err) {
       log.error('Error while exporting:', err)
-      const ERROR_MSG = err.message || `Error happened when export ${filePath}`
+      const ERROR_MSG = err.message || `导出 ${filePath} 时发生错误`
       win.webContents.send('mt::show-notification', {
-        title: 'Export failure',
+        title: '导出失败',
         type: 'error',
         message: ERROR_MSG
       })
@@ -110,7 +110,7 @@ const handleResponseForSave = async (e, { id, filename, markdown, pathname, opti
   const win = BrowserWindow.fromWebContents(e.sender)
   let recommendFilename = getRecommendTitleFromMarkdownString(markdown)
   if (!recommendFilename) {
-    recommendFilename = filename || 'Untitled'
+    recommendFilename = filename || '未命名'
   }
 
   // If the file doesn't exist on disk add it to the recently used documents later
@@ -161,10 +161,10 @@ const handleResponseForSave = async (e, { id, filename, markdown, pathname, opti
 const showUnsavedFilesMessage = async (win, files) => {
   const { response } = await dialog.showMessageBox(win, {
     type: 'warning',
-    buttons: ['Save', 'Cancel', 'Don\'t save'],
+    buttons: ['保存', '取消', '不保存'],
     defaultId: 0,
-    message: `Do you want to save the changes you made to ${files.length} ${files.length === 1 ? 'file' : 'files'}?\n\n${files.map(f => f.filename).join('\n')}`,
-    detail: 'Your changes will be lost if you don\'t save them.',
+    message: `是否保存你对 ${files.length} 个文件所做的更改？\n\n${files.map(f => f.filename).join('\n')}`,
+    detail: '如果不保存，更改将会丢失。',
     cancelId: 1,
     noLink: true
   })
@@ -185,9 +185,9 @@ const showUnsavedFilesMessage = async (win, files) => {
 
 const noticePandocNotFound = win => {
   return win.webContents.send('mt::pandoc-not-exists', {
-    title: 'Import Warning',
+    title: '导入警告',
     type: 'warning',
-    message: 'Install pandoc before you want to import files.',
+    message: '导入文件前请先安装 pandoc。',
     time: 10000
   })
 }
@@ -241,7 +241,7 @@ ipcMain.on('mt::response-file-save-as', async (e, { id, filename, markdown, path
   const win = BrowserWindow.fromWebContents(e.sender)
   let recommendFilename = getRecommendTitleFromMarkdownString(markdown)
   if (!recommendFilename) {
-    recommendFilename = filename || 'Untitled'
+    recommendFilename = filename || '未命名'
   }
 
   // If the file doesn't exist on disk add it to the recently used documents later
@@ -300,8 +300,8 @@ ipcMain.on('mt::close-window-confirm', async (e, unsavedFiles) => {
         // Notify user about the problem.
         dialog.showMessageBox(win, {
           type: 'error',
-          buttons: ['Close', 'Keep It Open'],
-          message: 'Failure while saving files',
+          buttons: ['关闭', '保持打开'],
+          message: '保存文件时失败',
           detail: err.message
         })
           .then(({ response }) => {
@@ -367,9 +367,9 @@ ipcMain.on('mt::rename', async (e, { id, pathname, newPathname }) => {
   } else {
     const { response } = await dialog.showMessageBox(win, {
       type: 'warning',
-      buttons: ['Replace', 'Cancel'],
+      buttons: ['替换', '取消'],
       defaultId: 1,
-      message: `The file "${path.basename(newPathname)}" already exists. Do you want to replace it?`,
+      message: `文件“${path.basename(newPathname)}”已存在。是否要替换？`,
       cancelId: 1,
       noLink: true
     })
@@ -383,8 +383,8 @@ ipcMain.on('mt::rename', async (e, { id, pathname, newPathname }) => {
 ipcMain.on('mt::response-file-move-to', async (e, { id, pathname }) => {
   const win = BrowserWindow.fromWebContents(e.sender)
   const { filePath, canceled } = await dialog.showSaveDialog(win, {
-    buttonLabel: 'Move to',
-    nameFieldLabel: 'Filename:',
+    buttonLabel: '移动到',
+    nameFieldLabel: '文件名：',
     defaultPath: pathname
   })
 
@@ -494,7 +494,7 @@ export const importFile = async win => {
   const { filePaths } = await dialog.showOpenDialog(win, {
     properties: ['openFile'],
     filters: [{
-      name: 'All Files',
+      name: '所有文件',
       extensions: PANDOC_EXTENSIONS
     }]
   })
@@ -514,7 +514,7 @@ export const openFile = async win => {
   const { filePaths } = await dialog.showOpenDialog(win, {
     properties: ['openFile', 'multiSelections'],
     filters: [{
-      name: 'Markdown document',
+      name: 'Markdown 文档',
       extensions: MARKDOWN_EXTENSIONS
     }]
   })

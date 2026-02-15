@@ -1,8 +1,8 @@
 export const titleBarStyleOptions = [{
-  label: 'Custom',
+  label: '自定义',
   value: 'custom'
 }, {
-  label: 'Native',
+  label: '系统原生',
   value: 'native'
 }]
 
@@ -48,17 +48,17 @@ export const zoomOptions = [{
 }]
 
 export const fileSortByOptions = [{
-  label: 'Creation time',
+  label: '创建时间',
   value: 'created'
 }, {
-  label: 'Modification time',
+  label: '修改时间',
   value: 'modified'
 }, {
-  label: 'Title',
+  label: '标题',
   value: 'title'
 }]
 
 export const languageOptions = [{
-  label: 'English',
-  value: 'en'
+  label: '简体中文',
+  value: 'zh-CN'
 }]

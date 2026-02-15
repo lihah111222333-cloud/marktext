@@ -34,10 +34,10 @@
       dir='ltr'
     >
       <div slot="title" class="dialog-title">
-        Insert Table
+        插入表格
       </div>
       <el-form :model="tableChecker" :inline="true">
-        <el-form-item label="Rows">
+        <el-form-item label="行数">
           <el-input-number
             ref="rowInput"
             size="mini"
@@ -47,7 +47,7 @@
             :max="30"
           ></el-input-number>
         </el-form-item>
-        <el-form-item label="Columns">
+        <el-form-item label="列数">
           <el-input-number
             size="mini"
             v-model="tableChecker.columns"
@@ -59,10 +59,10 @@
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogTableVisible = false">
-          Cancel
+          取消
         </el-button>
         <el-button type="primary" @click="handleDialogTableConfirm">
-          OK
+          确定
         </el-button>
       </div>
     </el-dialog>
@@ -729,7 +729,7 @@ export default {
             destImagePath = await uploadImage(pathname, image, preferences)
           } catch (err) {
             notice.notify({
-              title: 'Upload Image',
+              title: '上传图片',
               type: 'warning',
               message: err
             })
@@ -791,7 +791,7 @@ export default {
 
       // This method is also called from bus, so validate state before continuing.
       if (!isEnabled) {
-        throw new Error('Cannot switch language because spell checker is disabled!')
+        throw new Error('拼写检查未启用，无法切换语言。')
       }
 
       spellchecker.switchLanguage(languageCode)
@@ -799,9 +799,9 @@ export default {
           if (!langCode) {
             // Unable to switch language due to missing dictionary. The spell checker is now in an invalid state.
             notice.notify({
-              title: 'Spelling',
+              title: '拼写',
               type: 'warning',
-              message: `Unable to switch to language "${languageCode}". Requested language dictionary is missing.`
+              message: `无法切换到语言“${languageCode}”，请求的词典不存在。`
             })
           }
         })
@@ -810,9 +810,9 @@ export default {
           log.error(error)
 
           notice.notify({
-            title: 'Spelling',
+            title: '拼写',
             type: 'error',
-            message: `Error while switching to "${languageCode}": ${error.message}`
+            message: `切换到“${languageCode}”时出错：${error.message}`
           })
         })
     },
@@ -954,9 +954,9 @@ export default {
           } catch (err) {
             log.error('Failed to export document:', err)
             notice.notify({
-              title: `Printing/Exporting ${htmlTitle || 'html'} failed`,
+              title: `打印/导出 ${htmlTitle || 'HTML'} 失败`,
               type: 'error',
-              message: err.message || 'There is something wrong when exporting.'
+              message: err.message || '导出时发生错误。'
             })
           }
           break
@@ -983,9 +983,9 @@ export default {
           } catch (err) {
             log.error('Failed to export document:', err)
             notice.notify({
-              title: 'Printing/Exporting failed',
+              title: '打印/导出失败',
               type: 'error',
-              message: `There is something wrong when export ${htmlTitle || 'PDF'}.`
+              message: `导出 ${htmlTitle || 'PDF'} 时发生错误。`
             })
             this.handlePrintServiceClearup()
           }
@@ -1008,9 +1008,9 @@ export default {
           } catch (err) {
             log.error('Failed to export document:', err)
             notice.notify({
-              title: 'Printing/Exporting failed',
+              title: '打印/导出失败',
               type: 'error',
-              message: `There is something wrong when print ${htmlTitle || ''}.`
+              message: `打印 ${htmlTitle || ''} 时发生错误。`
             })
             this.handlePrintServiceClearup()
           }

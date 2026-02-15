@@ -23,12 +23,12 @@
           >
         </div>
         <div class="footer">
-          <div class="descriptions">Press Enter to continue or ESC to exit.</div>
+          <div class="descriptions">按 Enter 确认，按 ESC 退出。</div>
           <div
             v-show="!isKeybindingValid"
             class="invalid-keybinding"
           >
-            Current key combination cannot be bound!
+            当前按键组合无法绑定！
           </div>
         </div>
       </div>
@@ -47,7 +47,7 @@ export default {
   data () {
     this.needCommitOnClose = true
     this.currentKeybinding = null
-    this.defaultPlaceholderText = 'Press a key combination'
+    this.defaultPlaceholderText = '请按下快捷键组合'
     return {
       showKeyInputDialog: false,
       placeholderText: this.defaultPlaceholderText,

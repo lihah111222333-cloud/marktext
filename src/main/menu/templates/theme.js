@@ -3,10 +3,10 @@ import * as actions from '../actions/theme'
 export default function (userPreference) {
   const { theme } = userPreference.getAll()
   return {
-    label: '&Theme',
+    label: '主题(&T)',
     id: 'themeMenu',
     submenu: [{
-      label: 'Cadmium Light',
+      label: 'Cadmium 浅色',
       type: 'radio',
       id: 'light',
       checked: theme === 'light',
@@ -14,7 +14,7 @@ export default function (userPreference) {
         actions.selectTheme('light')
       }
     }, {
-      label: 'Dark',
+      label: '深色',
       type: 'radio',
       id: 'dark',
       checked: theme === 'dark',
@@ -22,7 +22,7 @@ export default function (userPreference) {
         actions.selectTheme('dark')
       }
     }, {
-      label: 'Graphite Light',
+      label: 'Graphite 浅色',
       type: 'radio',
       id: 'graphite',
       checked: theme === 'graphite',
@@ -30,7 +30,7 @@ export default function (userPreference) {
         actions.selectTheme('graphite')
       }
     }, {
-      label: 'Material Dark',
+      label: 'Material 深色',
       type: 'radio',
       id: 'material-dark',
       checked: theme === 'material-dark',
@@ -46,7 +46,7 @@ export default function (userPreference) {
         actions.selectTheme('one-dark')
       }
     }, {
-      label: 'Ulysses Light',
+      label: 'Ulysses 浅色',
       type: 'radio',
       id: 'ulysses',
       checked: theme === 'ulysses',

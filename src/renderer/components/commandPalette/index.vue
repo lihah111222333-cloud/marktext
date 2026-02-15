@@ -65,7 +65,7 @@ export default {
   },
   data () {
     this.currentCommand = null
-    this.defaultPlaceholderText = 'Type a command to execute'
+    this.defaultPlaceholderText = '输入命令以执行'
     return {
       showCommandPalette: false,
       placeholderText: this.defaultPlaceholderText,

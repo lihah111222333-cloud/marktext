@@ -41,18 +41,18 @@
         <el-tooltip
           v-if="wordCount"
           class="item"
-          :content="`${wordCount[show]} ${HASH[show].full + (wordCount[show] > 1 ? 's' : '')}`"
+          :content="`${HASH[show].full}：${wordCount[show]}`"
           placement="bottom-end"
         >
           <div slot="content">
             <div class="title-item">
-              <span class="front">Words:</span><span class="text">{{wordCount['word']}}</span>
+              <span class="front">词数：</span><span class="text">{{wordCount['word']}}</span>
             </div>
             <div class="title-item">
-              <span class="front">Characters:</span><span class="text">{{wordCount['character']}}</span>
+              <span class="front">字符数：</span><span class="text">{{wordCount['character']}}</span>
             </div>
             <div class="title-item">
-              <span class="front">Paragraphs:</span><span class="text">{{wordCount['paragraph']}}</span>
+              <span class="front">段落数：</span><span class="text">{{wordCount['paragraph']}}</span>
             </div>
           </div>
           <div
@@ -110,20 +110,20 @@ export default {
     this.isOsx = isOsx
     this.HASH = {
       word: {
-        short: 'W',
-        full: 'word'
+        short: '词',
+        full: '词数'
       },
       character: {
-        short: 'C',
-        full: 'character'
+        short: '字',
+        full: '字符数'
       },
       paragraph: {
-        short: 'P',
-        full: 'paragraph'
+        short: '段',
+        full: '段落数'
       },
       all: {
-        short: 'A',
-        full: '(with space)character'
+        short: '总',
+        full: '总字符数（含空格）'
       }
     }
     this.windowIconMinimize = minimizePath

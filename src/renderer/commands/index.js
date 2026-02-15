@@ -467,7 +467,7 @@ const commands = [
 
   {
     id: 'file.zoom',
-    shortcut: [(isOsx ? 'Cmd' : 'Ctrl'), 'Scroll'],
+    shortcut: [(isOsx ? 'Cmd' : 'Ctrl'), '滚动'],
     subcommands: [{
       id: 'file.zoom-0',
       description: '0.625',
@@ -529,11 +529,11 @@ const commands = [
     id: 'window.change-theme',
     subcommands: [{
       id: 'window.change-theme-light',
-      description: 'Cadmium Light',
+      description: 'Cadmium 浅色',
       value: 'light'
     }, {
       id: 'window.change-theme-dark',
-      description: 'Dark',
+      description: '深色',
       value: 'dark'
     }, {
       id: 'window.change-theme-graphite',
@@ -541,7 +541,7 @@ const commands = [
       value: 'graphite'
     }, {
       id: 'window.change-theme-material-dark',
-      description: 'Material Dark',
+      description: 'Material 深色',
       value: 'material-dark'
     }, {
       id: 'window.change-theme-one-dark',
@@ -549,7 +549,7 @@ const commands = [
       value: 'one-dark'
     }, {
       id: 'window.change-theme-ulysses',
-      description: 'Ulysses',
+      description: 'Ulysses 浅色',
       value: 'ulysses'
     }],
     executeSubcommand: async (_, theme) => {
@@ -595,11 +595,11 @@ const commands = [
     id: 'view.text-direction',
     subcommands: [{
       id: 'view.text-direction-ltr',
-      description: 'Left to Right',
+      description: '从左到右',
       value: 'ltr'
     }, {
       id: 'view.text-direction-rtl',
-      description: 'Right to Left',
+      description: '从右到左',
       value: 'rtl'
     }],
     executeSubcommand: async (_, value) => {

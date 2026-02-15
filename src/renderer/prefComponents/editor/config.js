@@ -15,35 +15,35 @@ export const tabSizeOptions = [{
 }]
 
 export const endOfLineOptions = [{
-  label: 'Default',
+  label: '默认',
   value: 'default'
 }, {
-  label: 'Carriage return and line feed (CRLF)',
+  label: '回车换行（CRLF）',
   value: 'crlf'
 }, {
-  label: 'Line feed (LF)',
+  label: '换行（LF）',
   value: 'lf'
 }]
 
 export const trimTrailingNewlineOptions = [{
-  label: 'Trim all trailing',
+  label: '移除所有结尾空行',
   value: 0
 }, {
-  label: 'Ensure exactly one trailing',
+  label: '确保仅有一个结尾换行',
   value: 1
 }, {
-  label: 'Preserve style of original document',
+  label: '保持原文档风格',
   value: 2
 }, {
-  label: 'Do nothing',
+  label: '不处理',
   value: 3
 }]
 
 export const textDirectionOptions = [{
-  label: 'Left to Right',
+  label: '从左到右',
   value: 'ltr'
 }, {
-  label: 'Right to Left',
+  label: '从右到左',
   value: 'rtl'
 }]
 

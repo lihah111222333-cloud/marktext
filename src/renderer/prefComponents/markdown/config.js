@@ -18,30 +18,30 @@ export const orderListDelimiterOptions = [{
 }]
 
 export const preferHeadingStyleOptions = [{
-  label: 'ATX heading',
+  label: 'ATX 标题',
   value: 'atx'
 }, {
-  label: 'Setext heading',
+  label: 'Setext 标题',
   value: 'setext'
 }]
 
 export const listIndentationOptions = [{
-  label: 'DocFX style',
+  label: 'DocFX 风格',
   value: 'dfm'
 }, {
-  label: 'True tab character',
+  label: '真实 Tab 字符',
   value: 'tab'
 }, {
-  label: 'Single space character',
+  label: '1 个空格字符',
   value: 1
 }, {
-  label: 'Two space characters',
+  label: '2 个空格字符',
   value: 2
 }, {
-  label: 'Three space characters',
+  label: '3 个空格字符',
   value: 3
 }, {
-  label: 'Four space characters',
+  label: '4 个空格字符',
   value: 4
 }]
 
@@ -60,9 +60,9 @@ export const frontmatterTypeOptions = [{
 }]
 
 export const sequenceThemeOptions = [{
-  label: 'Hand drawn',
+  label: '手绘风格',
   value: 'hand'
 }, {
-  label: 'Simple',
+  label: '简洁风格',
   value: 'simple'
 }]

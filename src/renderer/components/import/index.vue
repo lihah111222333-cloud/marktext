@@ -16,10 +16,10 @@
           @drop="dropHandler"
         >
           <div class="img-wrapper">
-            <img :src="`${importIcon.url}`" alt="import file">
+            <img :src="`${importIcon.url}`" alt="导入文件">
           </div>
-          <div>Import or Open</div>
-          <p> Drop here to get you stuff into MarkText</p>
+          <div>导入或打开</div>
+          <p>将文件拖拽到这里导入到 MarkText</p>
         </div>
         <div class="file-list">
           <div>.md</div>

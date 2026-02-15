@@ -7,7 +7,7 @@ export const isValidService = name => {
 const services = {
   // Dummy service used to opt-in real services.
   none: {
-    name: 'None',
+    name: '不使用',
     isGdprCompliant: true,
     privacyUrl: '',
     tosUrl: '',
@@ -38,7 +38,7 @@ const services = {
   },
 
   cliScript: {
-    name: 'Command line script',
+    name: '命令行脚本',
     isGdprCompliant: true,
     privacyUrl: '',
     tosUrl: '',

@@ -1,10 +1,10 @@
 <template>
   <div class="pref-image">
-    <h4>Image</h4>
+    <h4>图片</h4>
     <section class="image-ctrl">
-      <div>Default action after an image is inserted from local folder or clipboard
+      <div>从本地文件夹或剪贴板插入图片后的默认行为
         <el-tooltip class='item' effect='dark'
-          content='Clipboard handling is only fully supported on macOS and Windows.'
+          content='剪贴板处理目前仅在 macOS 和 Windows 上完整支持。'
           placement='top-start'>
           <i class="el-icon-info"></i>
         </el-tooltip>

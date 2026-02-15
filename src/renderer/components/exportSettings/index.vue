@@ -7,16 +7,16 @@
       custom-class="ag-dialog-table"
       width="500px"
     >
-      <h3>Export Options</h3>
+      <h3>导出选项</h3>
       <el-tabs v-model="activeName">
-        <el-tab-pane label="Info" name="info">
-          <span class="text">Please customize the page appearance and click on "export" to continue.</span>
+        <el-tab-pane label="说明" name="info">
+          <span class="text">请先自定义页面外观，然后点击“导出”继续。</span>
         </el-tab-pane>
-        <el-tab-pane label="Page" name="page">
+        <el-tab-pane label="页面" name="page">
           <!-- HTML -->
           <div v-if="!isPrintable">
             <text-box
-              description="The page title:"
+              description="页面标题："
               :input="htmlTitle"
               :emitTime="0"
               :onChange="value => onSelectChange('htmlTitle', value)"
@@ -28,53 +28,53 @@
             <div v-if="exportType === 'pdf'">
               <cur-select
                 class="page-size-select"
-                description="Page size:"
+                description="页面尺寸："
                 :value="pageSize"
                 :options="pageSizeList"
                 :onChange="value => onSelectChange('pageSize', value)"
               ></cur-select>
               <div v-if="pageSize === 'custom'" class="row">
-                <div>Width/Height in mm:</div>
+                <div>宽/高（毫米）：</div>
                 <el-input-number v-model="pageSizeWidth" size="mini" controls-position="right" :min="100"></el-input-number>
                 <el-input-number v-model="pageSizeHeight" size="mini" controls-position="right" :min="100"></el-input-number>
               </div>
 
               <bool
-                description="Landscape orientation:"
+                description="横向："
                 :bool="isLandscape"
                 :onChange="value => onSelectChange('isLandscape', value)"
               ></bool>
             </div>
 
             <div class="row">
-              <div class="description">Page margin in mm:</div>
+              <div class="description">页面边距（毫米）：</div>
               <div>
-                <div class="label">Top/Bottom:</div>
+                <div class="label">上/下：</div>
                 <el-input-number v-model="pageMarginTop" size="mini" controls-position="right" :min="0" :max="100"></el-input-number>
                 <el-input-number v-model="pageMarginBottom" size="mini" controls-position="right" :min="0" :max="100"></el-input-number>
               </div>
               <div>
-                <div class="label">Left/Right:</div>
+                <div class="label">左/右：</div>
                 <el-input-number v-model="pageMarginLeft" size="mini" controls-position="right" :min="0" :max="100"></el-input-number>
                 <el-input-number v-model="pageMarginRight" size="mini" controls-position="right" :min="0" :max="100"></el-input-number>
               </div>
             </div>
           </div>
         </el-tab-pane>
-        <el-tab-pane label="Style" name="style">
+        <el-tab-pane label="样式" name="style">
           <bool
-            description="Overwrite theme font settings:"
+            description="覆盖主题字体设置："
             :bool="fontSettingsOverwrite"
             :onChange="value => onSelectChange('fontSettingsOverwrite', value)"
           ></bool>
           <div v-if="fontSettingsOverwrite">
             <font-text-box
-              description="Font family:"
+              description="字体："
               :value="fontFamily"
               :onChange="value => onSelectChange('fontFamily', value)"
             ></font-text-box>
             <range
-              description="Font size"
+              description="字体大小"
               :value="fontSize"
               :min="8"
               :max="32"
@@ -83,7 +83,7 @@
               :onChange="value => onSelectChange('fontSize', value)"
             ></range>
             <range
-              description="Line height"
+              description="行高"
               :value="lineHeight"
               :min="1.0"
               :max="2.0"
@@ -92,98 +92,98 @@
             ></range>
           </div>
           <bool
-            description="Auto numbering headings:"
+            description="标题自动编号："
             :bool="autoNumberingHeadings"
             :onChange="value => onSelectChange('autoNumberingHeadings', value)"
           ></bool>
           <bool
-            description="Show front matter:"
+            description="显示 Front Matter："
             :bool="showFrontMatter"
             :onChange="value => onSelectChange('showFrontMatter', value)"
           ></bool>
         </el-tab-pane>
-        <el-tab-pane label="Theme" name="theme">
-          <div class="text">You can change the document appearance by choosing a theme or create a handcrafted one.</div>
+        <el-tab-pane label="主题" name="theme">
+          <div class="text">你可以选择主题来更改文档外观，也可以自定义主题。</div>
           <cur-select
-            description="Theme:"
+            description="主题："
             more="https://github.com/marktext/marktext/blob/develop/docs/EXPORT_THEMES.md"
             :value="theme"
             :options="themeList"
             :onChange="value => onSelectChange('theme', value)"
           ></cur-select>
         </el-tab-pane>
-        <el-tab-pane v-if="isPrintable" label="Header & Footer" name="header">
-          <div class="text">The text appear on all pages if header and/or footer is defined.</div>
+        <el-tab-pane v-if="isPrintable" label="页眉与页脚" name="header">
+          <div class="text">定义页眉和/或页脚后，文本会显示在所有页面。</div>
           <cur-select
-            description="Header type:"
+            description="页眉类型："
             :value="headerType"
             :options="headerFooterTypes"
             :onChange="value => onSelectChange('headerType', value)"
           ></cur-select>
           <text-box
             v-if="headerType === 2"
-            description="The left header text:"
+            description="左侧页眉文本："
             :input="headerTextLeft"
             :emitTime="0"
             :onChange="value => onSelectChange('headerTextLeft', value)"
           ></text-box>
           <text-box
             v-if="headerType !== 0"
-            description="The main header text:"
+            description="中间页眉文本："
             :input="headerTextCenter"
             :emitTime="0"
             :onChange="value => onSelectChange('headerTextCenter', value)"
           ></text-box>
           <text-box
             v-if="headerType === 2"
-            description="The right header text:"
+            description="右侧页眉文本："
             :input="headerTextRight"
             :emitTime="0"
             :onChange="value => onSelectChange('headerTextRight', value)"
           ></text-box>
 
           <cur-select
-            description="Footer type:"
+            description="页脚类型："
             :value="footerType"
             :options="headerFooterTypes"
             :onChange="value => onSelectChange('footerType', value)"
           ></cur-select>
           <text-box
             v-if="footerType === 2"
-            description="The left footer text:"
+            description="左侧页脚文本："
             :input="footerTextLeft"
             :emitTime="0"
             :onChange="value => onSelectChange('footerTextLeft', value)"
           ></text-box>
           <text-box
             v-if="footerType !== 0"
-            description="The main footer text:"
+            description="中间页脚文本："
             :input="footerTextCenter"
             :emitTime="0"
             :onChange="value => onSelectChange('footerTextCenter', value)"
           ></text-box>
           <text-box
             v-if="footerType === 2"
-            description="The right footer text:"
+            description="右侧页脚文本："
             :input="footerTextRight"
             :emitTime="0"
             :onChange="value => onSelectChange('footerTextRight', value)"
           ></text-box>
 
           <bool
-            description="Customize style:"
+            description="自定义样式："
             :bool="headerFooterCustomize"
             :onChange="value => onSelectChange('headerFooterCustomize', value)"
           ></bool>
 
           <div v-if="headerFooterCustomize">
             <bool
-              description="Allow styled header and footer:"
+              description="启用页眉/页脚样式："
               :bool="headerFooterStyled"
               :onChange="value => onSelectChange('headerFooterStyled', value)"
             ></bool>
             <range
-              description="Header and footer font size"
+              description="页眉和页脚字体大小"
               :value="headerFooterFontSize"
               :min="8"
               :max="20"
@@ -194,15 +194,15 @@
           </div>
         </el-tab-pane>
 
-        <el-tab-pane label="Table of Contents" name="toc">
+        <el-tab-pane label="目录" name="toc">
           <bool
-            description="Include top heading:"
-            detailedDescription="Includes the first heading level too."
+            description="包含顶级标题："
+            detailedDescription="同时包含第一级标题。"
             :bool="tocIncludeTopHeading"
             :onChange="value => onSelectChange('tocIncludeTopHeading', value)"
           ></bool>
           <text-box
-            description="Title:"
+            description="标题："
             :input="tocTitle"
             :emitTime="0"
             :onChange="value => onSelectChange('tocTitle', value)"
@@ -211,7 +211,7 @@
       </el-tabs>
       <div class="button-controlls">
         <button class="button-primary" @click="handleClicked">
-          Export...
+          导出...
         </button>
       </div>
     </el-dialog>
@@ -265,7 +265,7 @@ export default {
       pageMarginBottom: 20,
       pageMarginLeft: 15,
       fontSettingsOverwrite: false,
-      fontFamily: 'Default',
+      fontFamily: '默认',
       fontSize: 14,
       lineHeight: 1.5,
       autoNumberingHeadings: false,
@@ -372,7 +372,7 @@ export default {
         Object.assign(options, {
           fontSize,
           lineHeight,
-          fontFamily: fontFamily === 'Default' ? null : fontFamily
+          fontFamily: fontFamily === 'Default' || fontFamily === '默认' ? null : fontFamily
         })
       }
 

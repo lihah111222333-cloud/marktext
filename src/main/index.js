@@ -23,7 +23,7 @@ const initializeLogger = appEnvironment => {
 
 // NOTE: We only support Linux, macOS and Windows but not BSD nor SunOS.
 if (!/^(darwin|win32|linux)$/i.test(process.platform)) {
-  process.stdout.write(`Operating system "${process.platform}" is not supported! Please open an issue at "https://github.com/marktext/marktext".\n`)
+  process.stdout.write(`不支持操作系统 "${process.platform}"！请在 "https://github.com/marktext/marktext" 提交 issue。\n`)
   process.exit(1)
 }
 
@@ -41,7 +41,7 @@ if (args['--disable-gpu']) {
 if (!process.mas && process.env.NODE_ENV !== 'development') {
   const gotSingleInstanceLock = app.requestSingleInstanceLock()
   if (!gotSingleInstanceLock) {
-    process.stdout.write('Other MarkText instance detected: exiting...\n')
+    process.stdout.write('检测到其他 MarkText 实例：即将退出...\n')
     app.exit()
   }
 }
@@ -54,7 +54,7 @@ try {
 } catch (err) {
   // Catch errors that may come from invalid configuration files like settings.
   const msgHint = err.message.includes('Config schema violation')
-    ? 'This seems to be an issue with your configuration file(s). '
+    ? '这似乎是你的配置文件问题。'
     : ''
   log.error(`Loading MarkText failed during initialization! ${msgHint}`, err)
 
@@ -62,7 +62,7 @@ try {
   const SHOW_ERROR_DIALOG = !process.env.MARKTEXT_ERROR_INTERACTION
   if (!EXIT_ON_ERROR && SHOW_ERROR_DIALOG) {
     dialog.showErrorBox(
-      'There was an error during loading',
+      '加载时发生错误',
       `${msgHint}${err.message}\n\n${err.stack}`
     )
   }

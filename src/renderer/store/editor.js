@@ -119,8 +119,8 @@ const mutations = {
       // The tab may be closed in the meanwhile.
       console.error('LOAD_CHANGE: Cannot find tab in tab list.')
       notice.notify({
-        title: 'Error loading tab',
-        message: 'There was an error while loading the file change because the tab cannot be found.',
+        title: '加载标签页失败',
+        message: '加载文件变更时发生错误，找不到对应标签页。',
         type: 'error',
         time: 20000,
         showConfirm: false
@@ -154,7 +154,7 @@ const mutations = {
 
     if (isMixedLineEndings) {
       tab.notifications.push({
-        msg: `"${filename}" has mixed line endings which are automatically normalized to ${lineEnding.toUpperCase()}.`,
+        msg: `“${filename}” 包含混合换行符，已自动规范为 ${lineEnding.toUpperCase()}。`,
         showConfirm: false,
         style: 'info',
         exclusiveType: '',
@@ -370,8 +370,8 @@ const actions = {
 
   SHOW_IMAGE_DELETION_URL ({ commit }, deletionUrl) {
     notice.notify({
-      title: 'Image deletion URL',
-      message: `Click to copy the deletion URL of the uploaded image to the clipboard (${deletionUrl}).`,
+      title: '图片删除链接',
+      message: `点击以复制上传图片的删除链接到剪贴板（${deletionUrl}）。`,
       showConfirm: true,
       time: 20000
     })
@@ -481,7 +481,7 @@ const actions = {
       const tab = tabs.find(t => t.id === tabId)
       if (!tab) {
         notice.notify({
-          title: 'Save failure',
+          title: '保存失败',
           message: msg,
           type: 'error',
           time: 20000,
@@ -493,7 +493,7 @@ const actions = {
       commit('SET_SAVE_STATUS_BY_TAB', { tab, status: false })
       commit('PUSH_TAB_NOTIFICATION', {
         tabId,
-        msg: `There was an error while saving: ${msg}`,
+        msg: `保存时发生错误：${msg}`,
         style: 'crit'
       })
     })
@@ -881,7 +881,7 @@ const actions = {
       const { filename, lineEnding } = markdownDocument
       commit('PUSH_TAB_NOTIFICATION', {
         tabId: id,
-        msg: `${filename}" has mixed line endings which are automatically normalized to ${lineEnding.toUpperCase()}.`
+        msg: `“${filename}” 包含混合换行符，已自动规范为 ${lineEnding.toUpperCase()}。`
       })
     }
   },
@@ -1072,8 +1072,8 @@ const actions = {
   LINTEN_FOR_EXPORT_SUCCESS ({ commit }) {
     ipcRenderer.on('mt::export-success', (e, { type, filePath }) => {
       notice.notify({
-        title: 'Exported successfully',
-        message: `Exported "${path.basename(filePath)}" successfully!`,
+        title: '导出成功',
+        message: `已成功导出“${path.basename(filePath)}”。`,
         showConfirm: true
       })
         .then(() => {
@@ -1142,7 +1142,7 @@ const actions = {
             commit('SET_SAVE_STATUS_BY_TAB', { tab, status: false })
             commit('PUSH_TAB_NOTIFICATION', {
               tabId: id,
-              msg: `"${filename}" has been removed on disk.`,
+              msg: `“${filename}” 已从磁盘中删除。`,
               style: 'warn',
               showConfirm: false,
               exclusiveType: 'file_changed'
@@ -1169,7 +1169,7 @@ const actions = {
             commit('SET_SAVE_STATUS_BY_TAB', { tab, status: false })
             commit('PUSH_TAB_NOTIFICATION', {
               tabId: id,
-              msg: `"${filename}" has been changed on disk. Do you want to reload it?`,
+              msg: `“${filename}” 在磁盘中已发生变更，是否重新加载？`,
               showConfirm: true,
               exclusiveType: 'file_changed',
               action: status => {

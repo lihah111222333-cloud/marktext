@@ -142,7 +142,7 @@ const actions = {
       const { pathname } = state.activeItem
       ipcRenderer.invoke('mt::fs-trash-item', pathname).catch(err => {
         notice.notify({
-          title: 'Error while deleting',
+          title: '删除失败',
           type: 'error',
           message: err.message
         })
@@ -161,9 +161,9 @@ const actions = {
 
         if (path.normalize(clipboard.src) === path.normalize(clipboard.dest)) {
           notice.notify({
-            title: 'Paste Forbidden',
+            title: '禁止粘贴',
             type: 'warning',
-            message: 'Source and destination must not be the same.'
+            message: '源路径和目标路径不能相同。'
           })
           return
         }
@@ -174,7 +174,7 @@ const actions = {
           })
           .catch(err => {
             notice.notify({
-              title: 'Error while pasting',
+              title: '粘贴失败',
               type: 'error',
               message: err.message
             })
@@ -206,7 +206,7 @@ const actions = {
       })
       .catch(err => {
         notice.notify({
-          title: 'Error in Side Bar',
+          title: '侧边栏错误',
           type: 'error',
           message: err.message
         })

@@ -11,8 +11,8 @@ const SPECIAL_CHARS = /[\[\]\\^$.\|\?\*\+\(\)\/]{1}/g // eslint-disable-line no-
 class QuickOpenCommand {
   constructor (rootState) {
     this.id = 'file.quick-open'
-    this.description = 'File: Quick Open'
-    this.placeholder = 'Search file to open'
+    this.description = '文件：快速打开'
+    this.placeholder = '搜索要打开的文件'
     this.shortcut = null
 
     this.subcommands = []

@@ -145,8 +145,8 @@ class EditorWindow extends BaseWindow {
 
       const { response } = await dialog.showMessageBox(win, {
         type: 'warning',
-        buttons: ['Close', 'Reload', 'Keep It Open'],
-        message: 'MarkText has crashed',
+        buttons: ['关闭', '重新加载', '保持打开'],
+        message: 'MarkText 已崩溃',
         detail: msg
       })
 
@@ -269,7 +269,7 @@ class EditorWindow extends BaseWindow {
         const { message, stack } = err
         log.error(`[ERROR] Cannot open file or directory: ${message}\n\n${stack}`)
         browserWindow.webContents.send('mt::show-notification', {
-          title: 'Cannot open tab',
+          title: '无法打开标签页',
           type: 'error',
           message: err.message
         })

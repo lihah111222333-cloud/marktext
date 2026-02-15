@@ -3,16 +3,16 @@ import { delay } from '@/util'
 import bus from '../bus'
 
 const descriptions = [
-  'Trim all trailing newlines',
-  'Ensure single newline',
-  'Disabled'
+  '移除所有结尾换行',
+  '确保单个结尾换行',
+  '禁用'
 ]
 
 class TrailingNewlineCommand {
   constructor (editorState) {
     this.id = 'file.trailing-newline'
-    this.description = 'File: Trailing Newline'
-    this.placeholder = 'Select an option'
+    this.description = '文件：结尾换行'
+    this.placeholder = '请选择一个选项'
 
     this.subcommands = []
     this.subcommandSelectedIndex = -1
@@ -41,7 +41,7 @@ class TrailingNewlineCommand {
       description: descriptions[2],
       value: 3
     }]
-    this.subcommands[index].description = `${descriptions[index]} - current`
+    this.subcommands[index].description = `${descriptions[index]} - 当前`
     this.subcommandSelectedIndex = index
   }
 

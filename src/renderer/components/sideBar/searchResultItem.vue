@@ -51,7 +51,7 @@
             class="button tiny"
             @click="handleShowMoreMatches"
           >
-            Show more matches
+            显示更多匹配
           </div>
         </div>
       </div>

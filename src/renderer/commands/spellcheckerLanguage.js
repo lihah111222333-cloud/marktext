@@ -8,8 +8,8 @@ import { getLanguageName } from '@/spellchecker/languageMap'
 class SpellcheckerLanguageCommand {
   constructor (spellchecker) {
     this.id = 'spellchecker.switch-language'
-    this.description = 'Spelling: Switch language'
-    this.placeholder = 'Select a language to switch to'
+    this.description = '拼写：切换语言'
+    this.placeholder = '选择要切换到的语言'
     this.shortcut = null
 
     this.spellchecker = spellchecker
@@ -43,9 +43,9 @@ class SpellcheckerLanguageCommand {
       bus.$emit('switch-spellchecker-language', command.value)
     } else {
       notice.notify({
-        title: 'Spelling',
+        title: '拼写',
         type: 'warning',
-        message: 'Cannot change language because spellchecker is disabled.'
+        message: '拼写检查未启用，无法切换语言。'
       })
     }
   }

@@ -10,10 +10,10 @@ const mutations = {}
 const actions = {
   LISTEN_FOR_NOTIFICATION ({ commit }) {
     const DEFAULT_OPTS = {
-      title: 'Infomation',
+      title: '信息',
       type: 'primary',
       time: 10000,
-      message: 'You should never see this message'
+      message: '你不应该看到这条消息'
     }
 
     ipcRenderer.on('mt::show-notification', (e, opts) => {

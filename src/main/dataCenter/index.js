@@ -188,7 +188,7 @@ class DataCenter extends EventEmitter {
       const { filePaths } = await dialog.showOpenDialog(win, {
         properties: ['openFile'],
         filters: [{
-          name: 'Images',
+          name: '图片',
           extensions: IMAGE_EXTENSIONS
         }]
       })
